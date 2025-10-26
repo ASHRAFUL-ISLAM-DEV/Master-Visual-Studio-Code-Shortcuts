@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VS Code Learning Center</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root{
+      --bg: #0f172a;         /* slate-900 */
+      --panel: #111827;      /* gray-900 */
+      --muted: #94a3b8;      /* slate-400 */
+      --text: #e5e7eb;       /* gray-200 */
+      --brand: #22c55e;      /* green-500 */
+      --brand-2:#06b6d4;     /* cyan-500 */
+      --code: #0b1220;       /* deep panel */
+      --border:#1f2937;      /* gray-800 */
+      --header-height: 70px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; 
+      background: linear-gradient(180deg, var(--bg), #0b1022 60%);
+      color:var(--text);
+      transition: background 0.3s ease;
+    }
+    body.light-theme {
+      --bg: #f1f5f9;         /* light background */
+      --panel: #ffffff;      /* white panel */
+      --muted: #64748b;      /* slate-500 */
+      --text: #1e293b;       /* slate-800 */
+      --brand: #16a34a;      /* green-600 */
+      --brand-2: #0891b2;    /* cyan-600 */
+      --code: #e2e8f0;       /* light code background */
+      --border: #cbd5e1;     /* slate-300 */
+      background: linear-gradient(180deg, var(--bg), #e2e8f0 60%);
+    }
+    header{
+      position:sticky; top:0; z-index:30; backdrop-filter: blur(6px);
+      background: rgba(15,23,42,0.75); border-bottom:1px solid var(--border);
+      height: var(--header-height);
+    }
+    .light-theme header {
+      background: rgba(241,245,249,0.85);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:18px}
+    h1{margin:0; font-size:28px}
+    small{color:var(--muted)}
+    .grid{display:grid; grid-template-columns: 280px 1fr; gap:22px}
+    @media (max-width: 880px){.grid{grid-template-columns:1fr}}
+    nav{
+      position:sticky; top: calc(var(--header-height) + 20px); align-self:start; border:1px solid var(--border);
+      background:var(--panel); border-radius:16px; padding:14px; max-height:75vh; overflow:auto;
+    }
+    .light-theme nav {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    nav a{display:block; color:var(--text); text-decoration:none; padding:8px 10px; border-radius:10px}
+    nav a:hover{background:#0b1220}
+    .light-theme nav a:hover {
+      background: #f1f5f9;
+    }
+    main{display:grid; gap:18px}
+    section{
+      background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .light-theme section {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    h2{margin:6px 0 12px; font-size:22px}
+    .btn{cursor:pointer; padding:8px 12px; border-radius:12px; border:1px solid var(--border); background:#0b1220; color:var(--text); transition: all 0.2s ease;}
+    .btn:hover{filter:brightness(1.1)}
+    .light-theme .btn {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:13px; background:var(--code); border:1px solid var(--border); border-radius:10px; padding:10px}
+    .code{white-space:pre-wrap}
+    .out{border:1px dashed var(--border); padding:12px; border-radius:12px; background:#0e1630}
+    .light-theme .out {
+      background: #f8fafc;
+    }
+    .muted{color:var(--muted)}
+    input, textarea{width:100%; padding:10px; border-radius:12px; border:1px solid var(--border); background:#0b1220; color:var(--text)}
+    .light-theme input, .light-theme textarea {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    label{display:block; margin:8px 0 6px}
+    .success{border-left:4px solid var(--brand); padding-left:10px}
+    .error{border-left:4px solid #f43f5e; padding-left:10px}
+    .badge{display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#0f172a; background:linear-gradient(90deg,var(--brand),var(--brand-2)); padding:4px 8px; border-radius:9999px}
+    .pill{display:inline-block; padding:3px 8px; border:1px solid var(--border); border-radius:999px; color:var(--muted); font-size:12px}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    @media (max-width:700px){.two{grid-template-columns:1fr}}
+    .footer{opacity:.8; text-align:center; padding:24px 0}
+    .explanation {background: var(--code); padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 14px;}
+    .tabs {display: flex; gap: 8px; margin-bottom: 10px;}
+    .tab {padding: 6px 12px; background: var(--code); border-radius: 6px; cursor: pointer;}
+    .tab.active {background: var(--brand); color: #000;}
+    .code-block {display: none;}
+    .code-block.active {display: block;}
+    
+    /* New Styles */
+    .floating-buttons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 40;
+    }
+    .floating-buttons .btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .light-theme .floating-buttons .btn {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .search-container {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 45px 12px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+    }
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 5px;
+      max-height: 300px;
+      overflow-y: auto;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      display: none;
+    }
+    .search-result-item {
+      padding: 12px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-result-item:hover {
+      background: var(--code);
+    }
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+    .intro-section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: var(--panel);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .tech-card {
+      background: var(--code);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .tech-card:hover {
+      transform: translateY(-5px);
+    }
+    .tech-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .tech-name {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .tech-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .light-theme .scroll-top-btn {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .theme-toggle {
+      position: relative;
+      width: 60px;
+      height: 30px;
+      background: var(--code);
+      border-radius: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 0 5px;
+      transition: background 0.3s ease;
+    }
+    .theme-toggle::before {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand);
+      transition: transform 0.3s ease;
+    }
+    .light-theme .theme-toggle::before {
+      transform: translateX(30px);
+    }
+    .hero {
+      text-align: center;
+      padding: 40px 0;
+      margin-bottom: 30px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .shortcut-list {
+      list-style: none;
+      padding: 0;
+    }
+    .shortcut-item {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .shortcut-item:last-child {
+      border-bottom: none;
+    }
+    .shortcut-keys {
+      background: var(--code);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      min-width: 150px;
+      text-align: center;
+    }
+    .shortcut-desc {
+      flex: 1;
+      margin-left: 15px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 600px) {
+      .shortcut-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .shortcut-keys {
+        margin-bottom: 8px;
+      }
+      .shortcut-desc {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <div>
+          <h1>VS Code Learning Center <span class="badge">Shortcuts Guide</span></h1>
+        </div>
+        <div class="row">
+          <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search VS Code shortcuts..." />
+            <div id="searchResults" class="search-results"></div>
+          </div>
+          <div class="theme-toggle" id="themeToggle"></div>
+          <button class="btn" onclick="resetPage()">Reset Page</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>Master VS Code Shortcuts</h1>
+      <p>Visual Studio Code is a powerful code editor with extensive keyboard shortcuts that can dramatically improve your productivity. Learn these shortcuts to code faster and more efficiently.</p>
+    </div>
+    
+    <div class="intro-section">
+      <h2>About VS Code & Productivity</h2>
+      <p>Visual Studio Code is a lightweight but powerful source code editor which runs on your desktop and is available for Windows, macOS and Linux. It comes with built-in support for JavaScript, TypeScript and Node.js and has a rich ecosystem of extensions for other languages.</p>
+      
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="fa-solid fa-keyboard"></i></div>
+          <div class="tech-name">Keyboard Shortcuts</div>
+          <div class="tech-desc">Essential for coding efficiency</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="fa-solid fa-code"></i></div>
+          <div class="tech-name">IntelliSense</div>
+          <div class="tech-desc">Smart code completion</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="fa-solid fa-bug"></i></div>
+          <div class="tech-name">Debugging</div>
+          <div class="tech-desc">Powerful debugging tools</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+          <div class="tech-name">Extensions</div>
+          <div class="tech-desc">Rich extension ecosystem</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="fa-solid fa-terminal"></i></div>
+          <div class="tech-name">Integrated Terminal</div>
+          <div class="tech-desc">Built-in command line</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="fa-solid fa-code-branch"></i></div>
+          <div class="tech-name">Git Integration</div>
+          <div class="tech-desc">Source control built-in</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap grid">
+    <nav id="sideNav">
+      <strong>VS Code Shortcuts</strong>
+      <a href="#general">1. General Shortcuts</a>
+      <a href="#basic-editing">2. Basic Editing Shortcuts</a>
+      <a href="#navigation">3. Navigation Shortcuts</a>
+      <a href="#search-replace">4. Search and Replace Shortcuts</a>
+      <a href="#multicursor">5. Multi-cursor and Selection</a>
+      <a href="#rich-editing">6. Rich Languages Editing</a>
+      <a href="#editor-management">7. Editor Management</a>
+      <a href="#file-management">8. File Management</a>
+      <a href="#display">9. Display Shortcuts</a>
+      <a href="#debug">10. Debug Shortcuts</a>
+      <a href="#terminal">11. Integrated Terminal</a>
+    </nav>
+
+    <main>
+      <!-- 1. General Shortcuts -->
+      <section id="general">
+        <div class="section-title">
+          <h2>1. General Shortcuts</h2>
+          <span class="pill">Essential Commands</span>
+        </div>
+        <p class="muted">Shortcuts for controlling the VS Code environment itself.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+P, F1</span>
+            <span class="shortcut-desc">Show Command Palette. This is the most important command, giving you access to every functionality in VS Code.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+P</span>
+            <span class="shortcut-desc">Quick Open. Quickly find and open a file by name.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+N</span>
+            <span class="shortcut-desc">Open a new window or New instance of VS Code.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+W</span>
+            <span class="shortcut-desc">Close the current window or instance.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+,</span>
+            <span class="shortcut-desc">Open User Settings to customize VS Code.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+S</span>
+            <span class="shortcut-desc">Open Keyboard Shortcuts settings to view or customize all key bindings.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2. Basic Editing Shortcuts -->
+      <section id="basic-editing">
+        <div class="section-title">
+          <h2>2. Basic Editing Shortcuts</h2>
+          <span class="pill">Text Manipulation</span>
+        </div>
+        <p class="muted">Fundamental commands for manipulating text and code.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+X</span>
+            <span class="shortcut-desc">Cut the entire current line (if nothing is selected).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+C</span>
+            <span class="shortcut-desc">Copy the entire current line (if nothing is selected).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Alt+ ↑ / ↓</span>
+            <span class="shortcut-desc">Move the current line up or down.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+Alt + ↓ / ↑</span>
+            <span class="shortcut-desc">Copy the current line up or down.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+K</span>
+            <span class="shortcut-desc">Delete the entire current line.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Enter</span>
+            <span class="shortcut-desc">Insert a new line below the current one.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+Enter</span>
+            <span class="shortcut-desc">Insert a new line above the current one.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+\</span>
+            <span class="shortcut-desc">Jump to the matching bracket.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+] / [</span>
+            <span class="shortcut-desc">Indent/Outdent (un-indent) the current line.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Home / End</span>
+            <span class="shortcut-desc">Go to the beginning or End of the current line.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Home</span>
+            <span class="shortcut-desc">Go to the beginning of the file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+End</span>
+            <span class="shortcut-desc">Go to the End of the file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+↑ / ↓</span>
+            <span class="shortcut-desc">Scroll the editor view up/down without moving the cursor.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Alt+PgUp / PgDn</span>
+            <span class="shortcut-desc">Scroll the editor view one page up or down.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+[</span>
+            <span class="shortcut-desc">Fold (collapse) the current code region (e.g., a function).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+]</span>
+            <span class="shortcut-desc">Unfold (uncollapse) the current code region.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+[</span>
+            <span class="shortcut-desc">Fold All subregions inside the collapsed region.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+]</span>
+            <span class="shortcut-desc">Unfold All subregions inside the region.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+0</span>
+            <span class="shortcut-desc">Fold (collapse) All regions in the file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+J</span>
+            <span class="shortcut-desc">Unfold (uncollapse) All regions in the file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+C</span>
+            <span class="shortcut-desc">Add a line comment.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+U</span>
+            <span class="shortcut-desc">Remove a line comment.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+/</span>
+            <span class="shortcut-desc">Toggle a line comment on/off.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+Alt+A</span>
+            <span class="shortcut-desc">Toggle a block comment on/off.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Alt+Z</span>
+            <span class="shortcut-desc">Toggle word wrap for the current editor.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. Navigation Shortcuts -->
+      <section id="navigation">
+        <div class="section-title">
+          <h2>3. Navigation Shortcuts</h2>
+          <span class="pill">Moving Around</span>
+        </div>
+        <p class="muted">Commands to quickly move around your codebase.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+T</span>
+            <span class="shortcut-desc">Show all Symbols (e.g., classes, functions) across all files in the workspace.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+G</span>
+            <span class="shortcut-desc">Go to a specific Line and Column number.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+P</span>
+            <span class="shortcut-desc">Go to a specific File.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+O</span>
+            <span class="shortcut-desc">Go to a specific Symbol (e.g., function) in the current file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+M</span>
+            <span class="shortcut-desc">Show the Problems panel (errors, warnings).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F8</span>
+            <span class="shortcut-desc">Go to the next error or warning in the file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+F8</span>
+            <span class="shortcut-desc">Go to the previous error or warning.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+Tab</span>
+            <span class="shortcut-desc">Cycle back through recently used editor groups.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Alt+ ← / →</span>
+            <span class="shortcut-desc">Navigate back or forward in your editor history (like a web browser).</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Search and Replace Shortcuts -->
+      <section id="search-replace">
+        <div class="section-title">
+          <h2>4. Search and Replace Shortcuts</h2>
+          <span class="pill">Finding Text</span>
+        </div>
+        <p class="muted">Commands for finding and replacing text.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+F</span>
+            <span class="shortcut-desc">Find text in the current file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+H</span>
+            <span class="shortcut-desc">Replace text in the current file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F3 / Shift+F3</span>
+            <span class="shortcut-desc">Find the next / previous match.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Alt+Enter</span>
+            <span class="shortcut-desc">Select all occurrences of the current find match.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+D</span>
+            <span class="shortcut-desc">Add the next occurrence of the current selection to the multi-cursor.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+D</span>
+            <span class="shortcut-desc">Move the last added cursor to the next find match (skipping the current one).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Alt+C / R / W</span>
+            <span class="shortcut-desc">Toggle search filters: Case-sensitive, Regex mode, Whole word only.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5. Multi-cursor and Selection -->
+      <section id="multicursor">
+        <div class="section-title">
+          <h2>5. Multi-cursor and Selection Shortcuts</h2>
+          <span class="pill">Multiple Edits</span>
+        </div>
+        <p class="muted">Powerful commands for making multiple changes at once.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Alt+Click</span>
+            <span class="shortcut-desc">Insert a secondary cursor at a clicked location.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Alt+ ↑ / ↓</span>
+            <span class="shortcut-desc">Insert a cursor above or below the current one.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+U</span>
+            <span class="shortcut-desc">Undo the last cursor operation (remove the last added cursor).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+Alt+I</span>
+            <span class="shortcut-desc">Insert a cursor at the end of every selected line.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+L</span>
+            <span class="shortcut-desc">Select the entire current line.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+L</span>
+            <span class="shortcut-desc">Select all occurrences of the current highlighted selection.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+F2</span>
+            <span class="shortcut-desc">Select all occurrences of the current word.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+Alt+→</span>
+            <span class="shortcut-desc">Expand the selection (e.g., from word to full string to block).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+Alt+←</span>
+            <span class="shortcut-desc">Shrink the selection (reverse of expand).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+Alt + (drag mouse)</span>
+            <span class="shortcut-desc">Perform a column (box) selection.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+Alt + (arrow key)</span>
+            <span class="shortcut-desc">Perform a column (box) selection using the keyboard.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+Alt+PgUp/PgDn</span>
+            <span class="shortcut-desc">Column selection page up/down.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6. Rich Languages Editing -->
+      <section id="rich-editing">
+        <div class="section-title">
+          <h2>6. Rich Languages Editing Shortcuts</h2>
+          <span class="pill">IntelliSense</span>
+        </div>
+        <p class="muted">Commands powered by the language server (IntelliSense).</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Space, Ctrl+I</span>
+            <span class="shortcut-desc">Trigger IntelliSense code suggestions.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+Space</span>
+            <span class="shortcut-desc">Trigger parameter hints for a function.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+Alt+F</span>
+            <span class="shortcut-desc">Format the entire document according to language rules.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+F</span>
+            <span class="shortcut-desc">Format only the selected code.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F12</span>
+            <span class="shortcut-desc">Go to the Definition of a symbol.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Alt+F12</span>
+            <span class="shortcut-desc">Peek at the definition in a small inline window.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K F12</span>
+            <span class="shortcut-desc">Open the definition in a new editor group to the side.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+.</span>
+            <span class="shortcut-desc">Show Quick Fix suggestions for the current error.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+F12</span>
+            <span class="shortcut-desc">Show References of a symbol (where it is used).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F2</span>
+            <span class="shortcut-desc">Rename a symbol across all files.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+X</span>
+            <span class="shortcut-desc">Trim trailing whitespace from the current selection or document.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. Editor Management -->
+      <section id="editor-management">
+        <div class="section-title">
+          <h2>7. Editor Management Shortcuts</h2>
+          <span class="pill">Layout Control</span>
+        </div>
+        <p class="muted">Commands for organizing your editor layout.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+F4, Ctrl+W</span>
+            <span class="shortcut-desc">Close the active editor tab.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K F</span>
+            <span class="shortcut-desc">Close the current folder/workspace.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+\</span>
+            <span class="shortcut-desc">Split the current editor into two (side-by-side).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+ 1 / 2 / 3</span>
+            <span class="shortcut-desc">Focus into the 1st, 2nd, or 3rd editor group.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+ ←/→</span>
+            <span class="shortcut-desc">Focus into the previous/next editor group.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+PgUp / PgDn</span>
+            <span class="shortcut-desc">Move the current editor tab left or right.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K ← / →</span>
+            <span class="shortcut-desc">Move the entire active editor group.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8. File Management -->
+      <section id="file-management">
+        <div class="section-title">
+          <h2>8. File Management Shortcuts</h2>
+          <span class="pill">Working with Files</span>
+        </div>
+        <p class="muted">Commands for handling files.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+N</span>
+            <span class="shortcut-desc">Create a New file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+O</span>
+            <span class="shortcut-desc">Open a file from your computer.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+S</span>
+            <span class="shortcut-desc">Save the current file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+S</span>
+            <span class="shortcut-desc">Save As... (save with a new name).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K S</span>
+            <span class="shortcut-desc">Save All open files.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+F4</span>
+            <span class="shortcut-desc">Close the current file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+W</span>
+            <span class="shortcut-desc">Close All open files.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+T</span>
+            <span class="shortcut-desc">Reopen the last closed editor tab.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Enter</span>
+            <span class="shortcut-desc">Keep the preview mode editor open (prevent it from being replaced).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Tab</span>
+            <span class="shortcut-desc">Open the next recently used editor.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+Tab</span>
+            <span class="shortcut-desc">Open the previous recently used editor.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K P</span>
+            <span class="shortcut-desc">Copy the full path of the active file to the clipboard.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K R</span>
+            <span class="shortcut-desc">Reveal the active file in the system's File Explorer.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K O</span>
+            <span class="shortcut-desc">Show the active file in a new window.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 9. Display Shortcuts -->
+      <section id="display">
+        <div class="section-title">
+          <h2>9. Display Shortcuts</h2>
+          <span class="pill">UI Control</span>
+        </div>
+        <p class="muted">Commands for controlling the user interface.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F11</span>
+            <span class="shortcut-desc">Toggle full-screen mode.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+Alt+0</span>
+            <span class="shortcut-desc">Toggle editor layout between horizontal and vertical split.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+ = / -</span>
+            <span class="shortcut-desc">Zoom the editor font in/out.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+B</span>
+            <span class="shortcut-desc">Toggle the Sidebar's visibility.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+E</span>
+            <span class="shortcut-desc">Show Explorer / Toggle focus to it.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+F</span>
+            <span class="shortcut-desc">Show the Search view.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+U</span>
+            <span class="shortcut-desc">Show the Output panel for debug logs, etc.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+V</span>
+            <span class="shortcut-desc">Open a Markdown preview for the current file.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K V</span>
+            <span class="shortcut-desc">Open the Markdown preview in a side-by-side editor.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Z</span>
+            <span class="shortcut-desc">Enter Zen Mode (distraction-free full screen). Press Esc twice to exit.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 10. Debug Shortcuts -->
+      <section id="debug">
+        <div class="section-title">
+          <h2>10. Debug Shortcuts</h2>
+          <span class="pill">Debugging Tools</span>
+        </div>
+        <p class="muted">Commands for the built-in debugger.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F9</span>
+            <span class="shortcut-desc">Toggle a breakpoint on the current line.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F5</span>
+            <span class="shortcut-desc">Start debugging or Continue if paused.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+F5</span>
+            <span class="shortcut-desc">Stop the debugging session.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F11 / Shift+F11</span>
+            <span class="shortcut-desc">Step into a function / Step out of the current function.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">F10</span>
+            <span class="shortcut-desc">Step over the next function call (execute it without going inside).</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+K Ctrl+I</span>
+            <span class="shortcut-desc">Show the hover tooltip with information about the symbol under the cursor.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 11. Integrated Terminal -->
+      <section id="terminal">
+        <div class="section-title">
+          <h2>11. Integrated Terminal Shortcuts</h2>
+          <span class="pill">Command Line</span>
+        </div>
+        <p class="muted">Commands for the built-in terminal.</p>
+        <ul class="shortcut-list">
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+`</span>
+            <span class="shortcut-desc">Show / Hide the integrated terminal.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Shift+`</span>
+            <span class="shortcut-desc">Create a new terminal instance.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+C (with text selected)</span>
+            <span class="shortcut-desc">Copy the selected text from the terminal.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+V</span>
+            <span class="shortcut-desc">Paste text from the clipboard into the active terminal.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+↑ / ↓</span>
+            <span class="shortcut-desc">Scroll the terminal output up/down line by line.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Shift+PgUp / PgDn</span>
+            <span class="shortcut-desc">Scroll the terminal output page up/down.</span>
+          </li>
+          <li class="shortcut-item">
+            <span class="shortcut-keys">Ctrl+Home / End</span>
+            <span class="shortcut-desc">Scroll to the top or bottom of the terminal.</span>
+          </li>
+        </ul>
+      </section>
+
+      <div class="footer muted">Built for comprehensive VS Code learning: explore each section to understand keyboard shortcuts that will boost your productivity.</div>
+    </main>
+  </div>
+
+  <!-- Floating buttons -->
+  <div class="floating-buttons">
+    <button class="btn" onclick="scrollToTop()" title="Scroll to top">↑</button>
+    <button class="btn" onclick="scrollToBottom()" title="Scroll to bottom">↓</button>
+  </div>
+
+  <!-- Scroll to top button -->
+  <div class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()">↑</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/js/all.min.js" integrity="sha512-gBYquPLlR76UWqCwD06/xwal4so02RjIR0oyG1TIhSGwmBTRrIkQbaPehPF8iwuY9jFikDHMGEelt0DtY7jtvQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    // Helper to reset example outputs
+    function resetPage(){
+      localStorage.removeItem('demoName');
+    }
+
+    // Scroll to top functionality
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Scroll to bottom functionality
+    function scrollToBottom() {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Show scroll-to-top button when scrolling down
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.remove('visible');
+      }
+    });
+
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      // Save theme preference to localStorage
+      const isLightTheme = document.body.classList.contains('light-theme');
+      localStorage.setItem('theme', isLightTheme ? 'light' : 'dark');
+    });
+
+    // Check for saved theme preference
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-theme');
+    }
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    
+    // VS Code topics for search
+    const vscodeTopics = [
+      { id: 'general', title: 'General Shortcuts', description: 'Essential commands for VS Code environment' },
+      { id: 'basic-editing', title: 'Basic Editing Shortcuts', description: 'Text manipulation and editing commands' },
+      { id: 'navigation', title: 'Navigation Shortcuts', description: 'Moving around your codebase quickly' },
+      { id: 'search-replace', title: 'Search and Replace Shortcuts', description: 'Finding and replacing text' },
+      { id: 'multicursor', title: 'Multi-cursor and Selection', description: 'Multiple cursor and selection commands' },
+      { id: 'rich-editing', title: 'Rich Languages Editing', description: 'IntelliSense and language features' },
+      { id: 'editor-management', title: 'Editor Management', description: 'Organizing editor layout and groups' },
+      { id: 'file-management', title: 'File Management', description: 'Working with files and folders' },
+      { id: 'display', title: 'Display Shortcuts', description: 'UI and display control commands' },
+      { id: 'debug', title: 'Debug Shortcuts', description: 'Debugging tools and commands' },
+      { id: 'terminal', title: 'Integrated Terminal', description: 'Terminal commands and control' }
+    ];
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      
+      if (query.length < 2) {
+        searchResults.style.display = 'none';
+        return;
+      }
+      
+      const filteredTopics = vscodeTopics.filter(topic => 
+        topic.title.toLowerCase().includes(query) || 
+        topic.description.toLowerCase().includes(query)
+      );
+      
+      if (filteredTopics.length > 0) {
+        searchResults.innerHTML = filteredTopics.map(topic => `
+          <div class="search-result-item" data-id="${topic.id}">
+            <strong>${topic.title}</strong><br>
+            <span class="muted">${topic.description}</span>
+          </div>
+        `).join('');
+        
+        searchResults.style.display = 'block';
+        
+        // Add click event to search results
+        document.querySelectorAll('.search-result-item').forEach(item => {
+          item.addEventListener('click', () => {
+            const id = item.getAttribute('data-id');
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            searchResults.style.display = 'none';
+            searchInput.value = '';
+          });
+        });
+      } else {
+        searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+        searchResults.style.display = 'block';
+      }
+    });
+
+    // Close search results when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
